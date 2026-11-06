@@ -167,6 +167,35 @@ public class ConfigMaker {
         return this;
     }
 
+    public ConfigMaker addLL_detect() {
+        String filePath = String.format("%s/FIRST/scan.xml", Environment.getExternalStorageDirectory().getAbsolutePath());
+        File file = new File(filePath);
+        if (file.exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (line.contains("EthernetDevice")) {
+                        Matcher nameMatcher = Pattern.compile("name=\"([^\"]*)\"").matcher(line);
+                        Matcher serialMatcher = Pattern.compile("serialNumber=\"([^\"]*)\"").matcher(line);
+                        Matcher portMatcher = Pattern.compile("port=\"([^\"]*)\"").matcher(line);
+                        Matcher ipMatcher = Pattern.compile("ipAddress=\"([^\"]*)\"").matcher(line);
+
+                        if (nameMatcher.find() && serialMatcher.find() && portMatcher.find() && ipMatcher.find()) {
+                            WC += String.format("    <EthernetDevice name=\"%s\" serialNumber=\"%s\" port=\"%s\" ipAddress=\"%s\" />\n",
+                                    nameMatcher.group(1), serialMatcher.group(1), portMatcher.group(1), ipMatcher.group(1));
+                            return this;
+                        }
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } else {
+            Scribe.getInstance().logError("No scan.xml found");
+        }
+        return this;
+    }
+
     public ConfigMaker addIMU_detect(ModuleType moduleType) {
         String filePath = String.format("%s/FIRST/scan.xml", Environment.getExternalStorageDirectory().getAbsolutePath());
         File file = new File(filePath);
