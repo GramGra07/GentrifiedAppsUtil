@@ -1,6 +1,6 @@
 [versions]
 easyopencv = "1.7.3"
-kotlin = "1.9.0"
+kotlin = "2.1.10"
 kotlinTestJunit5 = "1.9.25"
 coreKtxVersion = "1.13.1"
 robotcore = "11.1.0"
