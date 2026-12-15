@@ -4,8 +4,6 @@
 /.idea
 /.gradle
 /build
-gradlew
-gradlew.bat
 local.properties
 /docs/build/
 Sandbox.java
