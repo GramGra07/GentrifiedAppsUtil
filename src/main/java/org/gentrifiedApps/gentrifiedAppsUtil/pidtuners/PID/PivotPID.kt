@@ -14,13 +14,19 @@ class PivotPID(var pidfCoefs: PivotPIDFCoefs) {
     var settled: Boolean = false
     var setPoint: Double = 0.0
 
-    fun calculateCoupled(measured:Double, setpoint:Double,now:Double = System.nanoTime()/1e9, ticks: Double, coupling: Coupling): Double{
+    fun calculateCoupled(
+        measured: Double,
+        setpoint: Double,
+        now: Double = System.nanoTime() / 1e9,
+        ticks: Double,
+        coupling: Coupling
+    ): Double {
         val top = ticks - coupling.slide_min_ticks
-        val quotient = top/ coupling.gamma_dif()
-        pidfCoefs.p = coupling.scal_p()*quotient + coupling.p_pidfCoefs.rangeP.low
-        pidfCoefs.i = coupling.scal_i()*quotient + coupling.p_pidfCoefs.rangeI.low
-        pidfCoefs.d = coupling.scal_d()*quotient + coupling.p_pidfCoefs.rangeD.low
-        pidfCoefs.f = coupling.scal_f()*quotient + coupling.p_pidfCoefs.rangeF.low
+        val quotient = top / coupling.gamma_dif()
+        pidfCoefs.p = coupling.scal_p() * quotient + coupling.p_pidfCoefs.rangeP.low
+        pidfCoefs.i = coupling.scal_i() * quotient + coupling.p_pidfCoefs.rangeI.low
+        pidfCoefs.d = coupling.scal_d() * quotient + coupling.p_pidfCoefs.rangeD.low
+        pidfCoefs.f = coupling.scal_f() * quotient + coupling.p_pidfCoefs.rangeF.low
         this.setPoint = setpoint
 
         val currentTimeStamp = now
@@ -48,13 +54,19 @@ class PivotPID(var pidfCoefs: PivotPIDFCoefs) {
 
         val ffPower = pidfCoefs.f * cos(measured)
 
-        return MathFunctions.clamp(pidfCoefs.p * errorValP +
-                pidfCoefs.i * totalError +
-                pidfCoefs.d * errorValV +
-                ffPower, -1.0,1.0)
+        return MathFunctions.clamp(
+            pidfCoefs.p * errorValP +
+                    pidfCoefs.i * totalError +
+                    pidfCoefs.d * errorValV +
+                    ffPower, -1.0, 1.0
+        )
     }
 
-    fun calculate(measured: Double, setPoint: Double, now: Double = System.nanoTime() / 1e9): Double {
+    fun calculate(
+        measured: Double,
+        setPoint: Double,
+        now: Double = System.nanoTime() / 1e9
+    ): Double {
         this.setPoint = setPoint
 
         val currentTimeStamp = now
@@ -82,9 +94,11 @@ class PivotPID(var pidfCoefs: PivotPIDFCoefs) {
 
         val ffPower = pidfCoefs.f * cos(measured)
 
-        return MathFunctions.clamp(pidfCoefs.p * errorValP +
-            pidfCoefs.i * totalError +
-            pidfCoefs.d * errorValV +
-            ffPower,-1.0,1.0)
+        return MathFunctions.clamp(
+            pidfCoefs.p * errorValP +
+                    pidfCoefs.i * totalError +
+                    pidfCoefs.d * errorValV +
+                    ffPower, -1.0, 1.0
+        )
     }
 }

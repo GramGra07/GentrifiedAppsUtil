@@ -143,6 +143,10 @@ class MathFunctions {
             return ticks.toDouble() / ticksPerIn
         }
 
+        fun lpnorm(P1: Point): Double {
+            return sqrt(P1.x * P1.x + P1.y * P1.y)
+        }
+
 
         fun lpnorm(input: DoubleArray): Double {
             var sum = 0.0

@@ -13,7 +13,12 @@ class SlidePID(pidfCoefs: PIDFCoefs) {
     var settled: Boolean = false
     var setPoint: Double = 0.0
 
-    fun calculateCoupled(measured: Double, setPoint: Double, theta: Double, now: Double = System.nanoTime() / 1e9): Double {
+    fun calculateCoupled(
+        measured: Double,
+        setPoint: Double,
+        theta: Double,
+        now: Double = System.nanoTime() / 1e9
+    ): Double {
         this.setPoint = setPoint
 
         val currentTimeStamp = now
@@ -42,11 +47,16 @@ class SlidePID(pidfCoefs: PIDFCoefs) {
         val ffWord = pidfCoefs.f * sin(theta)
 
         return pidfCoefs.p * errorValP +
-            pidfCoefs.i * totalError +
-            pidfCoefs.d * errorValV +
-            ffWord
+                pidfCoefs.i * totalError +
+                pidfCoefs.d * errorValV +
+                ffWord
     }
-    fun calculate(measured: Double, setPoint: Double, now: Double = System.nanoTime() / 1e9): Double {
+
+    fun calculate(
+        measured: Double,
+        setPoint: Double,
+        now: Double = System.nanoTime() / 1e9
+    ): Double {
         this.setPoint = setPoint
 
         val currentTimeStamp = now
