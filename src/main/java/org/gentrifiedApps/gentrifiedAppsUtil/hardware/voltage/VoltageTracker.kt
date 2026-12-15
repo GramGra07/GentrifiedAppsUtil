@@ -21,7 +21,7 @@ class VoltageTracker(
     constructor(hardwareMap: HardwareMap, kf: Double) : this(hardwareMap, true, kf)
 
     private var voltageCompensator: VoltageCompensator? = if (usesVoltageCompensator) {
-        VoltageCompensator(kf)
+        VoltageCompensator(kf, hardwareMap.voltageSensor.first())
     } else {
         null
     }
