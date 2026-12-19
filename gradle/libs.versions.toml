@@ -1,5 +1,6 @@
 [versions]
 easyopencv = "1.7.3"
+junitVersion = "4.13.2"
 kotlin = "2.1.10"
 kotlinTestJunit5 = "1.9.25"
 coreKtxVersion = "1.13.1"
@@ -7,6 +8,7 @@ robotcore = "11.1.0"
 
 [libraries]
 easyopencv = { module = "org.openftc:easyopencv", version.ref = "easyopencv" }
+junit = { module = "junit:junit", version.ref = "junitVersion" }
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlinTestJunit5" }
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtxVersion" }
 robotcore = { module = "org.firstinspires.ftc:RobotCore", version.ref = "robotcore" }

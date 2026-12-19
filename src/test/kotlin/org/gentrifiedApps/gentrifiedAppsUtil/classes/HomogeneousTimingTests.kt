@@ -1,6 +1,6 @@
 package org.gentrifiedApps.gentrifiedAppsUtil.classes
 
-import org.gentrifiedApps.gentrifiedAppsUtil.biobuzz.SOTM
+import org.gentrifiedApps.gentrifiedAppsUtil.biobuzz.SKIPPY
 import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.CameraPose
 import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.RotationVector
 import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.TranslationalVector
@@ -75,24 +75,24 @@ class HomogeneousTimingTests {
             helper.skew(v, frames.WORLD, frames.ROBOT)
         }
 
-        // SOTM Timing setup
-        val sotm = SOTM()
+        // Skippy Timing setup
+        val skippy = SKIPPY()
         val camPose = CameraPose(RotationVector(0.0, 0.0, 0.0), TranslationalVector(10.0, 0.0, 0.0))
         val v2d = Vector2d(10.0, 0.0)
 
         println("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -")
 
-        measureAverageTime("SOTM getPose()") {
-            sotm.getPose(camPose, 10.0, 20.0, 5.0, 10.0, 15.0, 20.0)
+        measureAverageTime("Skippy getPose()") {
+            skippy.getPose(camPose, 10.0, 20.0, 5.0, 10.0, 15.0, 20.0)
         }
 
-        val tra = sotm.getPose(camPose, 10.0, 20.0, 5.0, 10.0, 15.0, 20.0)
-        measureAverageTime("SOTM doTranslation()") {
-            sotm.doTranslation(v2d, tra)
+        val tra = skippy.getPose(camPose, 10.0, 20.0, 5.0, 10.0, 15.0, 20.0)
+        measureAverageTime("Skippy doTranslation()") {
+            skippy.doTranslation(v2d, tra)
         }
 
-        measureAverageTime("SOTM Full Pipeline") {
-            sotm.findTargetVector(v2d, camPose, 10.0, 20.0, 5.0, 10.0, 15.0, 20.0)
+        measureAverageTime("Skippy Full Pipeline") {
+            skippy.findTargetVector(v2d, camPose, 10.0, 20.0, 5.0, 10.0, 15.0, 20.0)
         }
         println("==========================================================\n")
     }

@@ -7,15 +7,15 @@ import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.Translationa
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
-class SOTMTests {
+class SKIPPYTests {
     @Test
     fun testGetPose() {
-        val sotm = SOTM()
+        val skippy = SKIPPY()
         // Camera is 10 units forward, no rotation
         val camPose = CameraPose(RotationVector(0.0, 0.0, 0.0), TranslationalVector(10.0, 0.0, 0.0))
 
         // Tag is 20 units forward relative to camera, no rotation
-        val tra = sotm.getPose(camPose, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+        val tra = skippy.getPose(camPose, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
         // Robot -> Tag should be 30 units forward (10 + 20)
         val d = tra.extractD()
@@ -28,13 +28,13 @@ class SOTMTests {
 
     @Test
     fun testCameraRotationIsAppliedOnce() {
-        val sotm = SOTM()
+        val skippy = SKIPPY()
         val cameraPose = CameraPose(
             RotationVector(0.0, 0.0, 90.0),
             TranslationalVector(0.0, 0.0, 0.0)
         )
 
-        val pose = sotm.getPose(cameraPose, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+        val pose = skippy.getPose(cameraPose, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0)
         val translation = pose.extractD()
 
         assertEquals(0.0, translation.a, 1e-6)
@@ -44,20 +44,20 @@ class SOTMTests {
 
     @Test
     fun testDoTranslation() {
-        val sotm = SOTM()
+        val skippy = SKIPPY()
         val camPose = CameraPose(RotationVector(0.0, 0.0, 0.0), TranslationalVector(0.0, 0.0, 0.0))
 
         // Tag is at (10, 10, 0)
-        val tra = sotm.getPose(camPose, 10.0, 10.0, 0.0, 0.0, 0.0, 0.0)
+        val tra = skippy.getPose(camPose, 10.0, 10.0, 0.0, 0.0, 0.0, 0.0)
 
         // Robot velocity is (0, 0)
-        val res1 = sotm.doTranslation(Vector2d(0.0, 0.0), tra)
+        val res1 = skippy.doTranslation(Vector2d(0.0, 0.0), tra)
         assertEquals(Math.sqrt(200.0), res1.range, 1e-6, "Stationary range calculation failed")
         assertEquals(45.0, res1.bearing, 1e-6, "Stationary bearing calculation failed")
         assertEquals(45.0, res1.yaw, 1e-6, "Stationary yaw should be in degrees")
 
         // Robot velocity is (10, 0), so tag relative to "next" robot pos is (0, 10)
-        val res2 = sotm.doTranslation(Vector2d(10.0, 0.0), tra)
+        val res2 = skippy.doTranslation(Vector2d(10.0, 0.0), tra)
         assertEquals(10.0, res2.range, 1e-6, "Moving range calculation failed")
         assertEquals(90.0, res2.bearing, 1e-6, "Moving bearing calculation failed")
         assertEquals(90.0, res2.yaw, 1e-6, "Moving yaw should be in degrees")
@@ -65,7 +65,7 @@ class SOTMTests {
 
     @Test
     fun testAtagSimPreservesFractionalPose() {
-        val pose = SOTM().atagSimulated(1.5, 2.5, 3.5)
+        val pose = SKIPPY().atagSimulated(1.5, 2.5, 3.5)
 
         assertEquals(1.5, pose.x, 1e-9)
         assertEquals(2.5, pose.y, 1e-9)
