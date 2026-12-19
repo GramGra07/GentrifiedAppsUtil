@@ -234,7 +234,7 @@ class Driver {
     fun findWheelVectors(v: PathVector): DrivePowerCoefficients {
         val fwd = v.translationalVector.a
         val strafe = v.translationalVector.b
-        val turn = v.rotationalVector.angle
+        val turn = v.rotation.angle
         return findWheelVectors(fwd, strafe, turn).normalizeTo1()
     }
 

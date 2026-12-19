@@ -7,5 +7,5 @@ class PathVector @JvmOverloads constructor(
     val translationalVector: Vector = Vector(
         0.0,
         0.0, 0.0
-    ), val rotationalVector: Angle = Angle.blank()
+    ), val rotation: Angle = Angle.blank()
 )

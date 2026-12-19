@@ -1,5 +1,6 @@
 package org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes
 
+import org.gentrifiedApps.gentrifiedAppsUtil.classes.Vector
 import org.opencv.core.Point3
 
 /**
@@ -8,14 +9,26 @@ import org.opencv.core.Point3
  * @param z The z-component of translational vector in inches from center of robot to camera, up is positive
  */
 data class TranslationalVector(
-    val x: Double,
-    val y: Double,
-    val z: Double
-) {
+    override var a: Double, override var b: Double, override var c: Double
+) : Vector(a, b, c) {
     constructor() : this(0.0, 0.0, 0.0)
 
-    fun toPoint3(): Point3 {
-        return Point3(x, y, z)
+    operator fun unaryMinus(): TranslationalVector {
+        return TranslationalVector(-a, -b, -c)
     }
+
+    fun put(index: Int, value: Double) {
+        when (index) {
+            0 -> a = value
+            1 -> b = value
+            2 -> c = value
+            else -> 0
+        }
+    }
+
+    fun toPoint3(): Point3 {
+        return Point3(a, b, c)
+    }
+
 
 }

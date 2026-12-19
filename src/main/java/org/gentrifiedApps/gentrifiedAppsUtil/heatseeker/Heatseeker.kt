@@ -86,7 +86,7 @@ class Heatseeker(
                     val pVec = current.pVecTo(target)
                     val xPower = xPID.calculate(pVec.translationalVector.a)
                     val yPower = yPID.calculate(pVec.translationalVector.b)
-                    val hPower = hPID.calculate(pVec.rotationalVector.angle)
+                    val hPower = hPID.calculate(pVec.rotation.angle)
                     val wheelVectors = driver.findWheelVectors(xPower, yPower, hPower) * v
                     driver.setWheelPower(wheelVectors.clip(-v, v))
                 }

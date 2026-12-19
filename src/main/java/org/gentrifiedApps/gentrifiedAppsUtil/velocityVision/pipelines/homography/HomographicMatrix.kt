@@ -63,7 +63,7 @@ class HomographicMatrix {
             )
 
             // Add translation: camera height (Z axis)
-            val cameraHeight = cameraParams.translationalVector.z // inches, tweak this!
+            val cameraHeight = cameraParams.translationalVector.c // inches, tweak this!
             val T = Mat(3, 1, CvType.CV_64F)
             T.put(0, 0, 0.0)
             T.put(1, 0, 0.0)

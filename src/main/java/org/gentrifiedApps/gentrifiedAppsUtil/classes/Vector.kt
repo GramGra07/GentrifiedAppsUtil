@@ -2,13 +2,25 @@ package org.gentrifiedApps.gentrifiedAppsUtil.classes
 
 import org.gentrifiedApps.gentrifiedAppsUtil.classes.generics.pointClasses.Target2D
 import java.io.InvalidClassException
+import kotlin.math.abs
 import kotlin.math.sqrt
 
-open class Vector(open val a: Double, open val b: Double, val c: Double) {
+open class Vector(open val a: Double, open val b: Double, open val c: Double) {
+    class K() : Vector(0.0, 0.0, 1.0)
+
     operator fun plus(other: Vector) = Vector(a + other.a, b + other.b, c + other.c)
     operator fun minus(other: Vector) = Vector(a - other.a, b - other.b, c - other.c)
     operator fun times(other: Vector) = dotProduct(other)
     operator fun times(scalar: Double) = Vector(a * scalar, b * scalar, c * scalar)
+    fun at(index: Int): Double {
+        return when (index) {
+            0 -> a
+            1 -> b
+            2 -> c
+            else -> 0.0
+        }
+    }
+
     override operator fun equals(other: Any?): Boolean {
         if (other !is Vector) {
             throw InvalidClassException("Vector compared with type: " + (other?.javaClass.toString()))
@@ -18,6 +30,14 @@ open class Vector(open val a: Double, open val b: Double, val c: Double) {
 
     fun magnitude(): Double {
         return sqrt(a * a + b * b + c * c)
+    }
+
+    fun norm2(): Double {
+        return magnitude()
+    }
+
+    fun norm1(): Double {
+        return abs(a) + abs(b) + abs(c)
     }
 
     fun crossProduct(other: Vector): Vector {

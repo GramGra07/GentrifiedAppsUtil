@@ -137,9 +137,9 @@ internal class MarkLocalizer {
         Core.add(
             correctedPosition,
             MatOfDouble(
-                cameraParams.translationalVector.x,
-                cameraParams.translationalVector.y,
-                cameraParams.translationalVector.z
+                cameraParams.translationalVector.a,
+                cameraParams.translationalVector.b,
+                cameraParams.translationalVector.c
             ),
             correctedPosition
         )
