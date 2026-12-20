@@ -5,9 +5,23 @@ import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.CameraPose
 import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.RotationVector
 import org.gentrifiedApps.gentrifiedAppsUtil.velocityVision.classes.TranslationalVector
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
 class SKIPPYTests {
+    @Test
+    fun testRotationVectorCopyPreservesRotation() {
+        val original = RotationVector(20.0, 30.0, 40.0)
+
+        val copy = original.copy()
+        assertEquals(original.pitch, copy.pitch, 1e-12)
+        assertEquals(original.roll, copy.roll, 1e-12)
+        assertEquals(original.yaw, copy.yaw, 1e-12)
+
+        val changed = original.copy(yaw = 90.0)
+        assertEquals(Math.PI / 2.0, changed.yaw, 1e-12)
+    }
+
     @Test
     fun testGetPose() {
         val skippy = SKIPPY()
@@ -44,7 +58,8 @@ class SKIPPYTests {
 
     @Test
     fun testDoTranslation() {
-        val skippy = SKIPPY()
+        var nowNanos = 0L
+        val skippy = SKIPPY { nowNanos }
         val camPose = CameraPose(RotationVector(0.0, 0.0, 0.0), TranslationalVector(0.0, 0.0, 0.0))
 
         // Tag is at (10, 10, 0)
@@ -56,11 +71,34 @@ class SKIPPYTests {
         assertEquals(45.0, res1.bearing, 1e-6, "Stationary bearing calculation failed")
         assertEquals(45.0, res1.yaw, 1e-6, "Stationary yaw should be in degrees")
 
-        // Robot velocity is (10, 0), so tag relative to "next" robot pos is (0, 10)
+        // The next call is one second later, so the robot advances 10 inches.
+        nowNanos += 1_000_000_000L
         val res2 = skippy.doTranslation(Vector2d(10.0, 0.0), tra)
         assertEquals(10.0, res2.range, 1e-6, "Moving range calculation failed")
         assertEquals(90.0, res2.bearing, 1e-6, "Moving bearing calculation failed")
         assertEquals(90.0, res2.yaw, 1e-6, "Moving yaw should be in degrees")
+
+        // Half a second at the same speed advances the robot only 5 inches.
+        nowNanos += 500_000_000L
+        val halfSecond = skippy.doTranslation(Vector2d(10.0, 0.0), tra)
+        assertEquals(Math.hypot(5.0, 10.0), halfSecond.range, 1e-6)
+        assertEquals(Math.toDegrees(Math.atan2(10.0, 5.0)), halfSecond.bearing, 1e-6)
+    }
+
+    @Test
+    fun testDoTranslationRequiresMonotonicClock() {
+        var nowNanos = 1L
+        val skippy = SKIPPY { nowNanos }
+        val pose = skippy.getPose(
+            CameraPose(RotationVector(), TranslationalVector()),
+            1.0, 0.0, 0.0, 0.0, 0.0, 0.0
+        )
+        skippy.doTranslation(Vector2d(1.0, 0.0), pose)
+
+        nowNanos = 0L
+        assertThrows(IllegalStateException::class.java) {
+            skippy.doTranslation(Vector2d(1.0, 0.0), pose)
+        }
     }
 
     @Test

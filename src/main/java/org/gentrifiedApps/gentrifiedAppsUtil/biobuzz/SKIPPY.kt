@@ -22,7 +22,9 @@ import kotlin.math.hypot
  * - Y: Right is positive (inches)
  * - Z: Up is positive (inches)
  */
-class SKIPPY {
+class SKIPPY(private val nanoTime: () -> Long = System::nanoTime) {
+    private var lastUpdateNanos: Long? = null
+
     enum class FRAMES {
         ROBOT, CAMERA, ATAG
     }
@@ -48,15 +50,30 @@ class SKIPPY {
     }
 
     /**
-     * Translates a target's homogeneous position matrix by the robot's current velocity 
-     * to predict where the target will be relative to the robot in the next instant, 
-     * which is crucial for shooting on the move.
+     * Predicts the target position over the time since the previous call. Velocity is
+     * in robot-frame inches per second; the first call uses a zero time interval.
      */
+    @Synchronized
     fun doTranslation(
         velocity: Vector2d,
         tra: HomogeneousTransformation<FRAMES>
     ): CorrectedAtagPose {
-        val tva = tra - velocity
+        val nowNanos = nanoTime()
+        val previousNanos = lastUpdateNanos
+        lastUpdateNanos = nowNanos
+        val deltaTimeSeconds = if (previousNanos == null) {
+            0.0
+        } else {
+            val elapsedNanos = nowNanos - previousNanos
+            check(elapsedNanos >= 0L) { "Nano time source must be monotonic" }
+            elapsedNanos / 1_000_000_000.0
+        }
+        val displacement = TranslationalVector(
+            velocity.a * deltaTimeSeconds,
+            velocity.b * deltaTimeSeconds,
+            0.0
+        )
+        val tva = tra - displacement
         val dva = tva.extractD()
         val x = dva.at(0)
         val y = dva.at(1)
